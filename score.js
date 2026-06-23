@@ -36,20 +36,18 @@ function construireTableau() {
 			<table id="scoreTable">
 				<thead>
 					<tr>
-						<th>Joueur</th>
+						<th class="joueur-col">Joueur</th>
 						<th>Tour 1</th>
-						<th>Total</th>
+						<th class="total-col">Total</th>
 					</tr>
 				</thead>
 				<tbody>
-			</table>
-		</div>
     `;
 
     joueurs.forEach((joueur, index) => {
         html += `
             <tr>
-                <td>${joueur}</td>
+                <td class="joueur-col">${joueur}</td>
                 <td>
                     <input
                         class="score"
@@ -57,7 +55,7 @@ function construireTableau() {
                         value=""
                         oninput="calculerTotal(${index})">
                 </td>
-                <td class="total">0</td>
+                <td class="total-col total">0</td>
             </tr>
         `;
     });
@@ -65,6 +63,7 @@ function construireTableau() {
     html += `
             </tbody>
         </table>
+    </div>
     `;
 
     game.innerHTML = html;
@@ -94,25 +93,25 @@ function recalculerTousLesTotaux() {
     });
 }
 
-function nouveauTour() {
+function nouveauTour(doSave = true) {
     tour++;
 
     const table = document.getElementById("scoreTable");
 
     // Ajout de l'entête avant Total
     const headerRow = table.tHead.rows[0];
-    const totalHeaderIndex = headerRow.cells.length - 1;
+    const totalHeader = headerRow.querySelector('.total-col');
 
     const th = document.createElement("th");
     th.textContent = `Tour ${tour}`;
 
-    headerRow.insertBefore(th, headerRow.cells[totalHeaderIndex]);
+    headerRow.insertBefore(th, totalHeader);
 
     // Ajout d'une cellule score à chaque joueur
     const lignes = table.tBodies[0].rows;
 
     for (let ligne of lignes) {
-        const totalCell = ligne.lastElementChild;
+        const totalCell = ligne.querySelector('.total-col');
 
         const td = document.createElement("td");
 
@@ -125,7 +124,9 @@ function nouveauTour() {
 
         ligne.insertBefore(td, totalCell);
     }
-	sauvegarderPartie();
+	if (doSave) {
+		sauvegarderPartie();
+	}
 }
 
 function resetScores() {
