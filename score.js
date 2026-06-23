@@ -32,15 +32,18 @@ function construireTableau() {
             <button onclick="resetScores()">Reset</button>
         </div>
 
-        <table id="scoreTable">
-            <thead>
-                <tr>
-                    <th>Joueur</th>
-                    <th>Tour 1</th>
-                    <th>Total</th>
-                </tr>
-            </thead>
-            <tbody>
+        <div class="table-container">
+			<table id="scoreTable">
+				<thead>
+					<tr>
+						<th>Joueur</th>
+						<th>Tour 1</th>
+						<th>Total</th>
+					</tr>
+				</thead>
+				<tbody>
+			</table>
+		</div>
     `;
 
     joueurs.forEach((joueur, index) => {
